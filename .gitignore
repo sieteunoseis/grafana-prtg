@@ -1,0 +1,24 @@
+# Compiled binaries (too large for git, build from source)
+gpx_prtg_darwin_amd64
+gpx_prtg_darwin_arm64
+gpx_prtg_linux_amd64
+gpx_prtg_linux_arm
+gpx_prtg_linux_arm64
+gpx_prtg_windows_amd64.exe
+gpx_prtg-datasource_linux_amd64
+gpx_prtg_datasource_linux_amd64
+
+# Build artifacts
+dist/
+node_modules/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
