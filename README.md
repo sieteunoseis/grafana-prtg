@@ -1,50 +1,93 @@
-<!-- This README file is going to be the one displayed on the Grafana.com website for your plugin. Uncomment and replace the content here before publishing.
+# PRTG Datasource for Grafana
 
-Remove any remaining comments before publishing as these may be displayed on Grafana.com -->
+A Grafana datasource plugin for [PRTG Network Monitor](https://www.paessler.com/prtg).
 
-# Prtg
+This is a fork of the [maxmarkusprogram-prtg-datasource](https://github.com/maxmarkusprogram/grafana-prtg) plugin with custom modifications for OHSU TUCE infrastructure monitoring.
 
-<!-- To help maximize the impact of your README and improve usability for users, we propose the following loose structure:
+## Features
 
-**BEFORE YOU BEGIN**
-- Ensure all links are absolute URLs so that they will work when the README is displayed within Grafana and Grafana.com
-- Be inspired ✨
-  - [grafana-polystat-panel](https://github.com/grafana/grafana-polystat-panel)
-  - [volkovlabs-variable-panel](https://github.com/volkovlabs/volkovlabs-variable-panel)
-
-**ADD SOME BADGES**
-
-Badges convey useful information at a glance for users whether in the Catalog or viewing the source code. You can use the generator on [Shields.io](https://shields.io/badges/dynamic-json-badge) together with the Grafana.com API
-to create dynamic badges that update automatically when you publish a new version to the marketplace.
-
-- For the URL parameter use `https://grafana.com/api/plugins/your-plugin-id`.
-- Example queries:
-  - Downloads: `$.downloads`
-  - Catalog Version: `$.version`
-  - Grafana Dependency: `$.grafanaDependency`
-  - Signature Type: `$.versionSignatureType`
-- Optionally, for the logo parameter use `grafana`.
-
-Full example: ![Dynamic JSON Badge](https://img.shields.io/badge/dynamic/json?logo=grafana&query=$.version&url=https://grafana.com/api/plugins/grafana-polystat-panel&label=Marketplace&prefix=v&color=F47A20)
-
-Consider other [badges](https://shields.io/badges) as you feel appropriate for your project.
-
-## Overview / Introduction
-Provide one or more paragraphs as an introduction to your plugin to help users understand why they should use it.
-
-Consider including screenshots:
-- in [plugin.json](https://grafana.com/developers/plugin-tools/reference/plugin-json#info) include them as relative links.
-- in the README ensure they are absolute URLs.
+- Query PRTG sensors, devices, and groups
+- Support for metrics, annotations, and alerting
+- Backend datasource with Go plugin
+- Compatible with Grafana 10.4.0+
 
 ## Requirements
-List any requirements or dependencies they may need to run the plugin.
 
-## Getting Started
-Provide a quick start on how to configure and use the plugin.
+- Grafana 10.4.0 or later
+- PRTG Network Monitor with API access
+- PRTG API user credentials (username and passhash)
 
-## Documentation
-If your project has dedicated documentation available for users, provide links here. For help in following Grafana's style recommendations for technical documentation, refer to our [Writer's Toolkit](https://grafana.com/docs/writers-toolkit/).
+## Installation
+
+### Manual Installation
+
+1. Download the latest release
+2. Extract to your Grafana plugins directory (e.g., `/var/lib/grafana/plugins/`)
+3. Restart Grafana
+
+### Docker
+
+Mount the plugin directory in your Grafana container:
+
+```yaml
+volumes:
+  - ./plugins/maxmarkusprogram-prtg-datasource:/var/lib/grafana/plugins/maxmarkusprogram-prtg-datasource
+```
+
+## Configuration
+
+1. Navigate to **Configuration > Data Sources** in Grafana
+2. Click **Add data source**
+3. Search for "PRTG" and select it
+4. Configure the connection settings:
+   - **URL**: Your PRTG server URL (e.g., `https://prtg.example.com`)
+   - **Username**: PRTG API username
+   - **Passhash**: PRTG API passhash (found in PRTG user settings)
+
+## Building from Source
+
+### Prerequisites
+
+- Node.js 18+
+- Go 1.21+
+- Mage (Go build tool)
+
+### Build Steps
+
+```bash
+# Install frontend dependencies
+npm install
+
+# Build frontend
+npm run build
+
+# Build backend
+mage -v build:linux
+```
+
+## Usage
+
+### Metrics Query
+
+Select sensors, channels, and time ranges to visualize PRTG data in Grafana panels.
+
+### Annotations
+
+Use PRTG sensor states and messages as annotations on your dashboards.
+
+### Alerting
+
+Configure Grafana alerts based on PRTG sensor data.
 
 ## Contributing
-Do you want folks to contribute to the plugin or provide feedback through specific means? If so, tell them how!
--->
+
+Contributions are welcome! Please open an issue or submit a pull request.
+
+## License
+
+Apache License 2.0 - See [LICENSE](LICENSE) for details.
+
+## Credits
+
+- Original plugin by [Mustafa Ozdemir](https://github.com/maxmarkusprogram)
+- Fork maintained by [sieteunoseis](https://github.com/sieteunoseis)
