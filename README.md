@@ -2,7 +2,7 @@
 
 A Grafana datasource plugin for [PRTG Network Monitor](https://www.paessler.com/prtg).
 
-This is a fork of the [maxmarkusprogram-prtg-datasource](https://github.com/maxmarkusprogram/grafana-prtg) plugin with custom modifications for OHSU TUCE infrastructure monitoring.
+This is a fork of the [maxmarkusprogram-prtg-datasource](https://github.com/maxmarkusprogram/grafana-prtg) plugin with custom modifications for the latest version of PRTG.
 
 ## Features
 
@@ -31,7 +31,7 @@ Mount the plugin directory in your Grafana container:
 
 ```yaml
 volumes:
-  - ./plugins/maxmarkusprogram-prtg-datasource:/var/lib/grafana/plugins/maxmarkusprogram-prtg-datasource
+  - ./plugins/grafana-prtg:/var/lib/grafana/plugins/maxmarkusprogram-prtg-datasource
 ```
 
 ## Configuration
